@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DNS Toggle</string>
+    <string name="dns_inactive_description">Private DNS: Automatic. Tap to enable your selected address. Long-press to manage addresses</string>
+    <string name="dns_active_description">Private DNS: custom address active. Tap to switch to Automatic. Long-press to manage addresses</string>
+
+    <string name="manage_addresses_title">Private DNS addresses</string>
+    <string name="add_address">+ Add address</string>
+    <string name="add_address_title">Add DNS address</string>
+    <string name="edit_address_title">Edit DNS address</string>
+    <string name="address_hint">e.g. dns.example.com</string>
+    <string name="edit_address">Edit</string>
+    <string name="delete_address">Delete</string>
+    <string name="confirm_delete">Remove \"%1$s\" from the list?</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="done">Done</string>
+</resources>

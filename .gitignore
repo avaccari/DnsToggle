@@ -1,0 +1,21 @@
+# Build output
+build/
+app/build/
+*.apk
+*.aab
+
+# Gradle internals
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+
+# Machine-local SDK path — each developer sets this in their own environment
+local.properties
+
+# IDE
+.idea/
+*.iml
+captures/
+
+# macOS
+.DS_Store
