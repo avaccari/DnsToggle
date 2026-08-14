@@ -16,4 +16,8 @@
     <string name="cancel">Cancel</string>
     <string name="delete">Delete</string>
     <string name="done">Done</string>
+
+    <string name="action_toggle">Toggle</string>
+    <string name="notification_channel_name">DNS Status</string>
+    <string name="notification_channel_description">Shows the current Private DNS state</string>
 </resources>

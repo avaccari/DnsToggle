@@ -1,5 +1,12 @@
 package com.avaccari.dnstoggle
 
+import android.Manifest
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.text.InputType
 import android.view.LayoutInflater
@@ -11,8 +18,10 @@ import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 
 // All Settings.Global writes are delegated to DnsController so this activity
 // and DnsTileService share a single source of truth and can never disagree on state.
@@ -23,11 +32,21 @@ class MainActivity : AppCompatActivity() {
     private lateinit var iconButton: ImageButton
     private lateinit var dnsStatusText: TextView
 
+    private val dnsChangedReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) = refreshIcon()
+    }
+
+    private val requestNotificationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+            NotificationHelper.update(this)
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
         DnsController.ensureSeeded(this)
+        NotificationHelper.createChannel(this)
 
         iconButton = findViewById(R.id.icon_button)
         dnsStatusText = findViewById(R.id.dns_status_text)
@@ -36,13 +55,28 @@ class MainActivity : AppCompatActivity() {
             showManageAddressesDialog()
             true
         }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED
+        ) {
+            requestNotificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
     }
 
     override fun onResume() {
         super.onResume()
-        // Reading Settings.Global doesn't require any special permission,
-        // so the icon can always reflect the real current state.
+        ContextCompat.registerReceiver(
+            this, dnsChangedReceiver,
+            IntentFilter(ToggleReceiver.ACTION_DNS_CHANGED),
+            ContextCompat.RECEIVER_NOT_EXPORTED
+        )
         refreshIcon()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        unregisterReceiver(dnsChangedReceiver)
     }
 
     private fun refreshIcon() {
@@ -59,6 +93,7 @@ class MainActivity : AppCompatActivity() {
         val label = if (mode == "hostname" && !specifier.isNullOrBlank()) specifier else "Automatic"
         dnsStatusText.text = "Private DNS: $label"
 
+        NotificationHelper.update(this)
         // Keep the Quick Settings tile in step with whatever just changed.
         DnsTileService.requestTileUpdate(this)
     }
