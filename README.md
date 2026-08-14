@@ -1,6 +1,6 @@
 # DNS Toggle
 
-*Built with Claude — because why write boilerplate at 2am when an AI can
+*Built with Claude — because why write code at 2am when an AI can
 do it and pretend it was fun?*
 
 A minimal Android app for toggling Private DNS, with a status label,
