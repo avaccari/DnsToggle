@@ -56,6 +56,7 @@ class DnsTileService : TileService() {
         )
         tile.label = getString(R.string.app_name)
         tile.updateTile()
+        NotificationHelper.update(this)
     }
 
     private fun showToast(message: String) {

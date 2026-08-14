@@ -1,37 +1,66 @@
 # DNS Toggle
 
-A single-icon Android app for toggling Private DNS, with a matching
-Quick Settings tile.
+*Built with Claude — because why write code at 2am when an AI can
+do it and pretend it was fun?*
 
+A minimal Android app for toggling Private DNS, with a status label,
+a persistent notification, and a Quick Settings tile.
+
+## Features
+
+### Main screen
+
+- **Status icon**: shows a green closed lock when a custom DNS hostname
+  is active, or a gray open lock when Private DNS is set to Automatic.
+- **Status label**: displayed below the icon — reads "Private DNS: \<hostname\>"
+  when a custom address is active, or "Private DNS: Automatic" otherwise.
+  Always reflects the live system state, not just what this app last set.
 - **Tap** the icon: switches Private DNS between Automatic and the
-  currently selected custom hostname. The icon shows green (closed lock)
-  when Private DNS is set to your currently selected hostname, and gray
-  (open lock) otherwise — including when custom DNS is active but pointing
-  to a different address than the one selected in this app.
+  currently selected hostname.
 - **Long-press** the icon: opens a list of saved DNS hostnames. Tap an
   entry to select it as the toggle target, or use the pencil/trash icons
-  next to each entry to edit or remove it, or "+ Add address" to add a
-  new one. The list starts out with `p2.freedns.controld.com` already in
-  it.
-- **Quick Settings tile**: the same toggle is also available in the
-  pull-down shade. Pull down twice (or tap the pencil/edit icon in Quick
-  Settings), find "DNS Toggle" among the available tiles, and drag it
-  into your active tiles. After that, tapping it there toggles Private
-  DNS instantly without opening the app — the tile stays in sync with
-  whatever the app icon shows.
+  to edit or remove it. "+ Add address" adds a new entry. The list starts
+  with `p2.freedns.controld.com` pre-loaded.
+
+### Persistent notification
+
+When a custom DNS hostname is active, a silent ongoing notification
+appears in the notification shade showing the active hostname and a
+**Toggle** action button. Tapping Toggle switches DNS back to Automatic
+and dismisses the notification. Tapping the notification body opens the
+app. The notification disappears automatically when DNS is set to
+Automatic.
+
+- No sound, no heads-up pop-up, no badge on the app icon.
+- Updates instantly when the state changes from any source (app, tile,
+  or notification button).
+- On Android 13 and higher, the app requests notification permission on
+  first launch.
+
+### Quick Settings tile
+
+The same toggle is available in the pull-down shade. Pull down twice,
+tap the pencil/edit icon in Quick Settings, find "DNS Toggle", and drag
+it into your active tiles. After that, tapping it toggles Private DNS
+without opening the app. The tile stays in sync with the app and
+the notification.
+
+### Address list
 
 Unlike the Android Settings UI (which only remembers one hostname at a
-time), this app keeps its own list of hostnames on the phone, so you can
-switch which provider you toggle to without retyping it.
+time), this app keeps its own list so you can switch providers without
+retyping. The list and the currently selected entry are stored in the
+app's own SharedPreferences and survive reboots. Uninstalling the app
+resets the list back to just `p2.freedns.controld.com`.
 
 ## Why a one-time setup step is required
 
 Android treats Private DNS as a protected setting. No third-party app —
 not even with the user's consent — can write it without holding the
-`WRITE_SECURE_SETTINGS` permission, and that permission cannot be granted
-by tapping "Allow." It can only be granted from a computer via ADB. This
-is a one-time step per install; the grant survives reboots and stays in
-place until the app is uninstalled.
+`WRITE_SECURE_SETTINGS` permission, and that permission cannot be
+granted by tapping "Allow." It can only be granted from a computer via
+ADB. This is a one-time step per install; the grant survives reboots
+and stays in place until the app is uninstalled.
 
 ## 1. Build and install the app
 
@@ -41,14 +70,16 @@ Two ways to do this — pick one.
 
 1. Install [Android Studio](https://developer.android.com/studio).
 2. Open this `DnsToggle` folder as a project (File > Open).
-3. Let Gradle sync (Studio will offer to generate the Gradle wrapper if it's missing — accept it).
-4. Connect your phone via USB with Developer Options > USB debugging enabled, and authorize the computer when prompted on the phone.
+3. Let Gradle sync (Studio will offer to generate the Gradle wrapper if
+   it's missing — accept it).
+4. Connect your phone via USB with Developer Options > USB debugging
+   enabled, and authorize the computer when prompted on the phone.
 5. Click Run in Android Studio.
 
 ### Option B: Command line via Homebrew (macOS, lightweight, no IDE)
 
 This needs only a JDK, the Android SDK command-line tools, and Gradle —
-roughly 1GB total instead of several GB for the full IDE.
+roughly 1 GB total instead of several GB for the full IDE.
 
 ```bash
 # 1. JDK 17 (Android Gradle Plugin 8.x requires it)
@@ -97,21 +128,22 @@ With the phone connected and `adb devices` showing it as authorized, run:
 adb shell pm grant com.avaccari.dnstoggle android.permission.WRITE_SECURE_SETTINGS
 ```
 
-That's it. From now on, tapping the app icon on the phone silently
-toggles Private DNS with no further prompts.
+That's it. From now on, tapping the app icon or the notification Toggle
+button silently switches Private DNS with no further prompts.
 
 If you ever uninstall and reinstall the app, repeat this command.
 
 ## Notes
 
-- Requires Android 9 (API 28) or higher — Private DNS didn't exist before that.
+- Requires Android 9 (API 28) or higher — Private DNS didn't exist
+  before that.
 - If the permission hasn't been granted yet, tapping the icon shows a
   toast with the exact command to run.
 - The app writes two settings when toggling on: `private_dns_specifier`
   (set to the selected hostname) and `private_dns_mode` (set to
   `hostname`). Toggling off just sets `private_dns_mode` back to
   `opportunistic` (Android's internal name for "Automatic").
-- The saved address list and which one is currently selected are stored
-  locally in the app's own SharedPreferences, not in the system Settings
-  app — deleting/reinstalling the app resets the list back to just
-  `p2.freedns.controld.com`.
+- The notification channel is created with low importance (silent, no
+  heads-up) and badge display disabled. If you installed an earlier
+  version of the app, clear app data once (Settings → Apps → DNS Toggle
+  → Clear data) for the badge-off setting to take effect.
