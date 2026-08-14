@@ -21,6 +21,7 @@ import androidx.appcompat.app.AppCompatActivity
 class MainActivity : AppCompatActivity() {
 
     private lateinit var iconButton: ImageButton
+    private lateinit var dnsStatusText: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,6 +30,7 @@ class MainActivity : AppCompatActivity() {
         DnsController.ensureSeeded(this)
 
         iconButton = findViewById(R.id.icon_button)
+        dnsStatusText = findViewById(R.id.dns_status_text)
         iconButton.setOnClickListener { toggleDns() }
         iconButton.setOnLongClickListener {
             showManageAddressesDialog()
@@ -51,6 +53,12 @@ class MainActivity : AppCompatActivity() {
         iconButton.contentDescription = getString(
             if (active) R.string.dns_active_description else R.string.dns_inactive_description
         )
+
+        val mode = DnsController.currentMode(this)
+        val specifier = DnsController.currentSpecifier(this)
+        val label = if (mode == "hostname" && !specifier.isNullOrBlank()) specifier else "Automatic"
+        dnsStatusText.text = "Private DNS: $label"
+
         // Keep the Quick Settings tile in step with whatever just changed.
         DnsTileService.requestTileUpdate(this)
     }
