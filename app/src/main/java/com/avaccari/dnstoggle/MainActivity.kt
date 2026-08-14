@@ -170,11 +170,11 @@ class MainActivity : AppCompatActivity() {
                             // return false for the just-deleted host, leaving a stale
                             // hostname stored in SharedPreferences.
                             val wasSelected = DnsController.selectedHost(this) == host
-                            val hosts = DnsController.loadHosts(this).toMutableList()
-                            hosts.remove(host)
-                            DnsController.saveHosts(this, hosts)
+                            val updatedHosts = DnsController.loadHosts(this).toMutableList()
+                            updatedHosts.remove(host)
+                            DnsController.saveHosts(this, updatedHosts)
                             if (wasSelected) {
-                                DnsController.setSelectedHost(this, hosts.firstOrNull() ?: "")
+                                DnsController.setSelectedHost(this, updatedHosts.firstOrNull() ?: "")
                             }
                             rebuildList()
                         }
