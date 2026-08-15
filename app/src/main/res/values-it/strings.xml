@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DNS Toggle</string>
+    <string name="dns_inactive_description">DNS Privato: Automatico. Tocca per attivare l\'indirizzo selezionato. Tieni premuto per gestire gli indirizzi</string>
+    <string name="dns_active_description">DNS Privato: indirizzo personalizzato attivo. Tocca per passare ad Automatico. Tieni premuto per gestire gli indirizzi</string>
+
+    <string name="manage_addresses_title">Indirizzi DNS Privato</string>
+    <string name="add_address">+ Aggiungi indirizzo</string>
+    <string name="add_address_title">Aggiungi indirizzo DNS</string>
+    <string name="edit_address_title">Modifica indirizzo DNS</string>
+    <string name="address_hint">es. dns.esempio.com</string>
+    <string name="edit_address">Modifica</string>
+    <string name="delete_address">Elimina</string>
+    <string name="confirm_delete">Rimuovere \"%1$s\" dalla lista?</string>
+    <string name="save">Salva</string>
+    <string name="cancel">Annulla</string>
+    <string name="delete">Elimina</string>
+    <string name="done">Fatto</string>
+
+    <string name="action_toggle">Attiva/Disattiva</string>
+    <string name="notification_channel_name">Stato DNS</string>
+    <string name="notification_channel_description">Mostra lo stato attuale del DNS Privato</string>
+
+    <string name="dns_mode_automatic">Automatico</string>
+    <string name="dns_status_label">DNS Privato: %1$s</string>
+    <string name="toast_dns_enabled">DNS Privato impostato su %1$s</string>
+    <string name="toast_dns_disabled">DNS Privato impostato su Automatico</string>
+    <string name="toast_no_host_selected">Nessun indirizzo DNS selezionato. Tieni premuta l\'icona per aggiungerne uno.</string>
+    <string name="toast_no_host_selected_tile">Nessun indirizzo DNS selezionato. Apri l\'app e tieni premuta l\'icona per aggiungerne uno.</string>
+    <string name="toast_permission_missing">Permesso mancante. Esegui questo comando una volta dal computer:\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</string>
+</resources>

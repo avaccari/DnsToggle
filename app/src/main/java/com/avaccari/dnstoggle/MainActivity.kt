@@ -90,8 +90,8 @@ class MainActivity : AppCompatActivity() {
 
         val mode = DnsController.currentMode(this)
         val specifier = DnsController.currentSpecifier(this)
-        val label = if (mode == "hostname" && !specifier.isNullOrBlank()) specifier else "Automatic"
-        dnsStatusText.text = "Private DNS: $label"
+        val label = if (mode == "hostname" && !specifier.isNullOrBlank()) specifier else getString(R.string.dns_mode_automatic)
+        dnsStatusText.text = getString(R.string.dns_status_label, label)
 
         NotificationHelper.update(this)
         // Keep the Quick Settings tile in step with whatever just changed.
@@ -101,25 +101,16 @@ class MainActivity : AppCompatActivity() {
     private fun toggleDns() {
         when (val result = DnsController.toggle(this)) {
             is DnsController.ToggleResult.TurnedOn ->
-                Toast.makeText(this, "Private DNS set to ${result.host}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.toast_dns_enabled, result.host), Toast.LENGTH_SHORT).show()
 
             DnsController.ToggleResult.TurnedOff ->
-                Toast.makeText(this, "Private DNS set to Automatic", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.toast_dns_disabled), Toast.LENGTH_SHORT).show()
 
             DnsController.ToggleResult.NoHostSelected ->
-                Toast.makeText(
-                    this,
-                    "No DNS address selected. Long-press the icon to add one.",
-                    Toast.LENGTH_LONG
-                ).show()
+                Toast.makeText(this, getString(R.string.toast_no_host_selected), Toast.LENGTH_LONG).show()
 
             DnsController.ToggleResult.PermissionMissing ->
-                Toast.makeText(
-                    this,
-                    "Permission missing. Run this once from a computer:\n" +
-                        "adb shell pm grant $packageName android.permission.WRITE_SECURE_SETTINGS",
-                    Toast.LENGTH_LONG
-                ).show()
+                Toast.makeText(this, getString(R.string.toast_permission_missing, packageName), Toast.LENGTH_LONG).show()
         }
         refreshIcon()
     }

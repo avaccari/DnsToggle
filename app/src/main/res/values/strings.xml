@@ -20,4 +20,12 @@
     <string name="action_toggle">Toggle</string>
     <string name="notification_channel_name">DNS Status</string>
     <string name="notification_channel_description">Shows the current Private DNS state</string>
+
+    <string name="dns_mode_automatic">Automatic</string>
+    <string name="dns_status_label">Private DNS: %1$s</string>
+    <string name="toast_dns_enabled">Private DNS set to %1$s</string>
+    <string name="toast_dns_disabled">Private DNS set to Automatic</string>
+    <string name="toast_no_host_selected">No DNS address selected. Long-press the icon to add one.</string>
+    <string name="toast_no_host_selected_tile">No DNS address selected. Open the app and long-press the icon to add one.</string>
+    <string name="toast_permission_missing">Permission missing. Run this once from a computer:\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</string>
 </resources>

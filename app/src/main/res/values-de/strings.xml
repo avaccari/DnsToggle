@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DNS Toggle</string>
+    <string name="dns_inactive_description">Privates DNS: Automatisch. Tippen zum Aktivieren der ausgewählten Adresse. Lang drücken zum Verwalten der Adressen</string>
+    <string name="dns_active_description">Privates DNS: Benutzerdefinierte Adresse aktiv. Tippen zum Wechseln zu Automatisch. Lang drücken zum Verwalten der Adressen</string>
+
+    <string name="manage_addresses_title">Private DNS-Adressen</string>
+    <string name="add_address">+ Adresse hinzufügen</string>
+    <string name="add_address_title">DNS-Adresse hinzufügen</string>
+    <string name="edit_address_title">DNS-Adresse bearbeiten</string>
+    <string name="address_hint">z.B. dns.beispiel.com</string>
+    <string name="edit_address">Bearbeiten</string>
+    <string name="delete_address">Löschen</string>
+    <string name="confirm_delete">\"%1$s\" aus der Liste entfernen?</string>
+    <string name="save">Speichern</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="delete">Löschen</string>
+    <string name="done">Fertig</string>
+
+    <string name="action_toggle">Umschalten</string>
+    <string name="notification_channel_name">DNS-Status</string>
+    <string name="notification_channel_description">Zeigt den aktuellen Status des privaten DNS an</string>
+
+    <string name="dns_mode_automatic">Automatisch</string>
+    <string name="dns_status_label">Privates DNS: %1$s</string>
+    <string name="toast_dns_enabled">Privates DNS auf %1$s gesetzt</string>
+    <string name="toast_dns_disabled">Privates DNS auf Automatisch gesetzt</string>
+    <string name="toast_no_host_selected">Keine DNS-Adresse ausgewählt. Lang auf das Symbol drücken, um eine hinzuzufügen.</string>
+    <string name="toast_no_host_selected_tile">Keine DNS-Adresse ausgewählt. App öffnen und lang auf das Symbol drücken, um eine hinzuzufügen.</string>
+    <string name="toast_permission_missing">Berechtigung fehlt. Diesen Befehl einmalig am Computer ausführen:\nadb shell pm grant %1$s android.permission.WRITE_SECURE_SETTINGS</string>
+</resources>

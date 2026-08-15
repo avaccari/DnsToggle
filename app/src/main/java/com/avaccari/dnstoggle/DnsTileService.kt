@@ -29,19 +29,16 @@ class DnsTileService : TileService() {
         super.onClick()
         when (val result = DnsController.toggle(this)) {
             is DnsController.ToggleResult.TurnedOn ->
-                showToast("Private DNS set to ${result.host}")
+                showToast(getString(R.string.toast_dns_enabled, result.host))
 
             DnsController.ToggleResult.TurnedOff ->
-                showToast("Private DNS set to Automatic")
+                showToast(getString(R.string.toast_dns_disabled))
 
             DnsController.ToggleResult.NoHostSelected ->
-                showToast("No DNS address selected. Open the app and long-press the icon to add one.")
+                showToast(getString(R.string.toast_no_host_selected_tile))
 
             DnsController.ToggleResult.PermissionMissing ->
-                showToast(
-                    "Permission missing. Run this once from a computer:\n" +
-                        "adb shell pm grant $packageName android.permission.WRITE_SECURE_SETTINGS"
-                )
+                showToast(getString(R.string.toast_permission_missing, packageName))
         }
         refreshTile()
     }

@@ -56,7 +56,7 @@ object NotificationHelper {
             .setSmallIcon(R.drawable.ic_dns_active)
             .setColor(0xFF4CAF50.toInt())
             .setContentTitle(context.getString(R.string.app_name))
-            .setContentText("Private DNS: $specifier")
+            .setContentText(context.getString(R.string.dns_status_label, specifier))
             .setOngoing(true)
             .setShowWhen(false)
             .setContentIntent(contentIntent)
