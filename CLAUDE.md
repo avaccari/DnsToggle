@@ -64,6 +64,24 @@ gradle assembleDebug
 Requires Gradle 8.9+. Homebrew currently ships 9.x which works fine.
 Gradle 10+ is not yet supported by the AGP version in this project.
 
+## Localization
+
+All user-facing strings live in `res/values/strings.xml` (English default).
+Language-specific overrides go in `res/values-<locale>/strings.xml` — Android
+picks the right file automatically based on device language and falls back to
+the default if a locale is not present.
+
+Currently supported locales:
+
+| Directory | Language |
+|---|---|
+| `values/` | English (default) |
+| `values-it/` | Italian |
+| `values-de/` | German |
+
+To add a new language, copy `values/strings.xml` into `values-<locale>/` and
+translate the string values (not the `name` attributes).
+
 ## Approaches considered and rejected
 
 - **Activity aliases for dynamic launcher icon** — Android supports swapping

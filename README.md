@@ -53,6 +53,15 @@ retyping. The list and the currently selected entry are stored in the
 app's own SharedPreferences and survive reboots. Uninstalling the app
 resets the list back to just `p2.freedns.controld.com`.
 
+### Localization
+
+The app is fully localized. The UI automatically switches language based
+on the device locale. Currently supported languages:
+
+- English (default)
+- Italian
+- German
+
 ## Why a one-time setup step is required
 
 Android treats Private DNS as a protected setting. No third-party app —
